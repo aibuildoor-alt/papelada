@@ -171,7 +171,7 @@ ol.how b{display:block}
 .glossary{background:var(--deep);color:#fff}
 .glossary dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px 32px;margin:24px 0 0}
 .glossary dt{font:800 24px "Barlow Condensed",sans-serif;color:var(--sun)}
-.glossary dd{margin:2px 0 0;color:#dbe5f8}
+.glossary dd{margin:4px 0 0;color:#dbe5f8}
 footer{font-size:15px;color:var(--soft)}
 footer.band{padding-bottom:96px}
 footer p{max-width:60em}
@@ -422,7 +422,7 @@ function chrome(){
   document.getElementById('l-en').setAttribute('aria-pressed',L=='en');
   nav.innerHTML=CATS.map(k=>`<a href="#cat-${k}">${esc(t('cats')[k])}</a>`).join('')+`<a href="#order">${esc(t('order'))}</a><a href="#words">${esc(t('words'))}</a>`;
   document.getElementById('gl-h').textContent=t('glH');
-  document.getElementById('gl').innerHTML=t('gl').map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('');
+  document.getElementById('gl').innerHTML=t('gl').map(x=>`<div><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('');
   document.getElementById('foot').innerHTML=t('foot');
   if(typeof arrows=='function')requestAnimationFrame(arrows);
   if(typeof chatText=='function')chatText();
