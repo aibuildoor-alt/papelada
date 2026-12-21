@@ -1,0 +1,48 @@
+/* Guide UI Kit — tokens
+   A plain, high-contrast public-service look: blue top bar, black text,
+   underlined blue links, yellow focus, green buttons with a hard shadow,
+   square corners. Measured from a big government guide website, made generic. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;700&display=swap');
+:root{
+  color-scheme:light dark;
+  /* colours (light, dark) */
+  --gk-bg:light-dark(#ffffff,#0e1116);
+  --gk-text:light-dark(#0b0c0c,#eef0f2);
+  --gk-soft:light-dark(#484949,#b4bac1);       /* secondary text */
+  --gk-line:light-dark(#cecece,#3a4048);       /* borders, step lines */
+  --gk-tint:light-dark(#f4f8fb,#171c23);       /* footer, light panels */
+  --gk-brand:#1d70b8;                          /* top bar, accent lines */
+  --gk-brand-ink:#ffffff;                      /* text on the top bar */
+  --gk-link:light-dark(#1a65a6,#8cc1ef);
+  --gk-link-hover:light-dark(#0f385c,#c4e0f8);
+  --gk-visited:light-dark(#54319f,#c3aef0);
+  --gk-focus:#ffdd00;                          /* focus fill */
+  --gk-focus-ink:#0b0c0c;                      /* focus text + bottom bar */
+  --gk-go:#0f7a52;                             /* primary button */
+  --gk-go-shadow:#083d29;
+  --gk-go-hover:#0b5c3e;
+  --gk-alt:light-dark(#f3f2f1,#2a3038);        /* secondary button */
+  --gk-alt-shadow:light-dark(#858686,#0a0c0f);
+  --gk-alt-hover:light-dark(#dbdad9,#353c45);
+  --gk-warn:light-dark(#ca3535,#ff8f8f);       /* warning button, error */
+  --gk-warn-shadow:#6e1c1c;
+  --gk-ok:light-dark(#0f7a52,#6fd3a8);         /* success text */
+
+  /* type */
+  --gk-font:"Noto Sans",Arial,system-ui,sans-serif;
+  --gk-xl:clamp(32px,5vw,48px);   /* line-height 1.05 */
+  --gk-l:clamp(27px,3.6vw,36px);  /* 1.11 */
+  --gk-m:clamp(21px,2.4vw,24px);  /* 1.25 */
+  --gk-s:clamp(18px,1.9vw,19px);  /* 1.32 */
+  --gk-body:clamp(16px,1.9vw,19px);
+  --gk-small:clamp(14px,1.6vw,16px);
+
+  /* layout */
+  --gk-container:960px;
+  --gk-gutter:clamp(15px,3vw,30px);
+  --gk-space:clamp(15px,2.5vw,20px);
+  --gk-radius:0;                  /* everything is square */
+  --gk-focus-w:3px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
