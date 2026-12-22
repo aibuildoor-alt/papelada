@@ -17,12 +17,12 @@
     return en?'🎄 Christmas in '+t+' · Many offices close early on 24 and 31 December'
              :'🎄 Natal em '+t+' · Muitos serviços fecham mais cedo a 24 e 31 de dezembro';
   }
-  var header=document.querySelector('.gk-header');
+  var header=document.querySelector('.top'),first=document.querySelector('.indep')||header;
   var strip=document.createElement('div');strip.className='xm-strip';strip.innerHTML=text();
-  if(header){header.before(strip);
+  if(header){first.before(strip);
     var lights=document.createElement('div');lights.className='xm-lights';lights.setAttribute('aria-hidden','true');
     lights.innerHTML=new Array(23).join('<i></i>');
-    var nav=document.querySelector('.gk-servicenav');(nav||header).after(lights);}
+    header.after(lights);}
   setInterval(function(){strip.innerHTML=text();},1000);
   new MutationObserver(function(){strip.innerHTML=text();}).observe(html,{attributes:true,attributeFilter:['lang']});
 
@@ -32,14 +32,14 @@
     if(!host||host.querySelector(':scope>.xm-snow'))return;
     var c=document.createElement('canvas');c.className='xm-snow';c.setAttribute('aria-hidden','true');host.prepend(c);
     var L={host:host,c:c,ctx:c.getContext('2d'),f:[]};
-    L.size=function(){var r=host.getBoundingClientRect();c.width=r.width;c.height=r.height;
+    L.size=function(){var r=c.getBoundingClientRect();c.width=r.width;c.height=r.height;
       L.f=Array.from({length:Math.round(r.width/14)},function(){return{x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*2.2+.8,s:Math.random()*.5+.3,d:Math.random()*6}});};
     L.size();layers.push(L);
   }
   function frame(){
     layers=layers.filter(function(L){return L.host.isConnected});
     layers.forEach(function(L){
-      var r=L.host.getBoundingClientRect(),ctx=L.ctx;
+      var r=L.c.getBoundingClientRect(),ctx=L.ctx;
       if(Math.abs(r.width-L.c.width)>2||Math.abs(r.height-L.c.height)>2)L.size();
       ctx.clearRect(0,0,L.c.width,L.c.height);
       if(!on||r.bottom<0||r.top>innerHeight)return;
@@ -49,11 +49,11 @@
     });
     requestAnimationFrame(frame);
   }
-  function scan(){addSnow(document.querySelector('.gk-header'));addSnow(document.querySelector('.gk-hero'));}
+  function scan(){addSnow(document.querySelector('.top'));addSnow(document.querySelector('.hero'));}
   var btn=document.createElement('button');btn.type='button';btn.className='xm-snowbtn';btn.textContent='❄';
   btn.setAttribute('aria-label','Neve / Snow');btn.setAttribute('aria-pressed',String(on));
   btn.addEventListener('click',function(){on=!on;localStorage.setItem('xm-snow',on?'on':'off');btn.setAttribute('aria-pressed',String(on));});
-  document.body.appendChild(btn);
+  (document.querySelector('.indep')||document.body).appendChild(btn);
   new MutationObserver(scan).observe(document.getElementById('app')||document.body,{childList:true});
   scan();requestAnimationFrame(frame);
 })();
