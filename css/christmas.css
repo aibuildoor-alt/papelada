@@ -1,0 +1,62 @@
+/* Christmas look for Papelada's ticket design, from the Festive UI Kit (ui-kit/festive-ui-kit).
+   Loads after design.css: cream paper, berry red, pine green, gold and serif titles,
+   plus the countdown strip, twinkling lights and falling snow (js/christmas.js). */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&display=swap");
+:root{--head:"Libre Baskerville",Georgia,serif;
+--bg:light-dark(#f6f0e4,#0f1a15);--paper:light-dark(#fffcf6,#18271f);--ink:light-dark(#2f2723,#f4eee2);--soft:light-dark(#5f554d,#c6c6b9);--line:light-dark(#e2d8c4,#34463b);--edge:light-dark(#887b66,#82968a);
+--accent:light-dark(#9b0f0f,#ffaa9b);--go:light-dark(#9b0f0f,#eac986);--go-ink:light-dark(#fffaf3,#2d1f05);
+--mach:light-dark(#1e503c,#123528);--amber:#f0d08e;--berry:#760a14;--pine:light-dark(#1e503c,#123528);--gold:#eac986}
+.btn:not(.btn--alt):hover{background:light-dark(#760a14,#f7dfae)}
+h1,.sec>h2,.sec__in>h2,.results h2,.onward h2,.page h1,.page h2,.cols h2,.ticket__main h1,.hero h1{font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.hero h1{font-size:clamp(33px,4.7vw,58px)}.ticket__main h1{font-size:clamp(29px,3.9vw,48px)}
+.logo,.slip b,.rnum,.steps .snum{font-weight:700}.fact--cost dd{font-weight:700;font-size:clamp(26px,3vw,35px)}
+.cat h3,.gcard>a,.steps h3,.nextcard strong,.slip strong{font-size:18px;line-height:1.3}
+
+/* countdown strip, above everything */
+.xm-strip{background:#9b0f0f;color:#fff;font:400 15px/1.35 var(--body);text-align:center;padding:9px 16px;text-wrap:balance}
+.xm-strip b{color:var(--gold)}.xm-timer{font-variant-numeric:tabular-nums}
+
+/* pine header with snow */
+.indep{background:#143a2b;color:#f4eee2}
+.top{position:relative;overflow:hidden;background:var(--pine);border:0;color:#fffcf6}
+.top .bar{position:relative;z-index:1}.top a{color:#fffcf6;text-decoration-color:#0000}.logo b{color:var(--gold)}
+.top .menu a:hover,.top .menu a[aria-current]{text-decoration-color:var(--gold)}
+.tools #ask-open{color:#fffcf6;border-color:var(--gold)}.tools #ask-open:hover{background:var(--gold);color:#2d1f05}
+.lang button[aria-pressed=true]{background:var(--gold);color:#2d1f05}
+
+/* berry hero, full width, with snow */
+.hero{position:relative;background:var(--berry);color:#fffaf3;box-shadow:0 0 0 100vmax var(--berry);clip-path:inset(0 -100vmax)}
+.hero>:not(canvas){position:relative;z-index:1}
+.search__row{background:#fffcf6;color:#2f2723;border-color:var(--gold)}.search input::placeholder{color:#5f554d}
+.search button{background:#1e503c;color:#fffcf6}
+.machine__body{border-color:var(--gold)}.screen{background:#0c2a1e}
+.keys a{background:#fffcf6;color:#2f2723;box-shadow:0 4px 0 #b99a5b}
+.slip a{background:#fffcf6;color:#2f2723}.slip b{color:#9b0f0f}
+
+/* tickets get a gold edge; the quote and subject headers stay pine */
+.rstep,.ticket,.nextcard{border-color:light-dark(#a98a4b,#a98a4b)}
+.cat{border-top-color:var(--gold)}
+.say{border-color:#a98a4b}
+.opt :checked+span{background:light-dark(#1e503c,#eac986);color:light-dark(#fffcf6,#2d1f05);border-color:light-dark(#1e503c,#eac986)}
+.foot{border-top:6px solid #9b0f0f}
+
+/* string of lights under the header */
+.xm-lights{position:relative;height:36px;display:flex;justify-content:space-around;overflow:hidden;background:var(--bg)}
+body:has(.hero) .xm-lights{background:var(--berry)}
+.xm-lights::before{content:"";position:absolute;left:-2%;right:-2%;top:-22px;height:36px;border-bottom:2px solid light-dark(#3b4a3f,#a98a4b);border-radius:0 0 50% 50%/0 0 100% 100%}
+body:has(.hero) .xm-lights::before{border-color:var(--gold)}
+.xm-lights i{position:relative;flex:none;top:8px;width:10px;height:15px;border-radius:50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 2px 10px 2px var(--c);animation:xm-twinkle 1.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+.xm-lights i:nth-child(odd){top:13px}
+.xm-lights i:nth-child(4n+1){--c:#ff5a4d}.xm-lights i:nth-child(4n+2){--c:#eac986;--d:.4s}.xm-lights i:nth-child(4n+3){--c:#5db388;--d:.8s}.xm-lights i:nth-child(4n+4){--c:#7fb2e5;--d:1.2s}
+@keyframes xm-twinkle{0%,100%{opacity:1}50%{opacity:.35;box-shadow:none}}
+@media(max-width:600px){.xm-lights i:nth-child(n+14){display:none}}
+
+/* snow, and its on/off button */
+.xm-snow{position:absolute;top:0;left:50%;width:100vw;height:100%;margin-left:-50vw;pointer-events:none;z-index:0}
+.top .xm-snow{opacity:.4}
+.indep{position:relative}.indep .wrap{padding-right:64px}
+.xm-snowbtn{position:absolute;right:max(8px,calc(50% - 552px));top:0;height:100%;width:48px;border:0;background:none;color:#fff;font-size:20px;line-height:1}
+.xm-snowbtn[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+.hero{margin-top:-1px}
+@media(prefers-reduced-motion:reduce){.xm-snow,.xm-snowbtn{display:none}}
+@media print{.xm-strip,.xm-lights,.xm-snow,.xm-snowbtn{display:none}}
