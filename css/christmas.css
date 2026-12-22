@@ -1,0 +1,40 @@
+/* Christmas look, from the Lantern UI Kit (ui-kit/lantern-ui-kit).
+   Loads last. To take it off, revert the one commit that added it. */
+@import url("https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Overpass:wght@400;600;700;800&family=Sofia+Sans+Extra+Condensed:wght@600;700&display=swap");
+@font-face{font-family:"LnDot";src:local("Arial"),local("Roboto"),local("Helvetica");unicode-range:U+B7}
+
+/* strip with the countdown, hanging lantern, market band */
+.xm-strip{background:#7a1f2b;color:#fff;text-align:center;padding:10px 16px;font:400 16px/1.35 "LnDot","Overpass",system-ui,sans-serif;text-wrap:balance}
+.xm-strip b{white-space:nowrap;color:#ffe0a0;font-variant-numeric:tabular-nums}
+.ln-lantern{position:absolute;z-index:3;width:66px;height:auto;overflow:visible;transform-origin:50% 0;animation:ln-swing 3.2s ease-in-out infinite alternate;pointer-events:none}
+.ln-lantern__glow{animation:ln-flicker 2.4s ease-in-out infinite}
+@keyframes ln-swing{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}@keyframes ln-flicker{50%{opacity:.62}}
+.xm-band{position:relative;height:clamp(200px,26vw,300px);background:#211824;overflow:hidden}
+.ln-still .ln-lantern,.ln-still .ln-lantern *{animation:none}
+@media(prefers-reduced-motion:reduce){.ln-lantern,.ln-lantern *{animation:none!important}.xm-snowbtn{display:none!important}}
+@media print{.xm-strip,.xm-band,.ln-scene,.ln-lantern,.xm-snowbtn{display:none!important}}
+
+/* Papelada */
+:root{--head:"Abril Fatface",Georgia,serif;--body:"LnDot","Overpass",system-ui,sans-serif;--r:14px;font-synthesis-weight:none;
+--bg:light-dark(#f7f1ea,#1d151f);--paper:light-dark(#fffaf4,#2a1f2b);--ink:light-dark(#35261f,#fff3ea);--soft:light-dark(#6b574a,#d6c3bd);--line:light-dark(#dccbb6,#4b3a48);--edge:light-dark(#8f7860,#94808d);
+--accent:light-dark(#7a1f2b,#f0cf8e);--go:light-dark(#7a1f2b,#d9b877);--go-ink:light-dark(#fffaf4,#2a1c10);--mach:light-dark(#3a2430,#120c14);--amber:#ffd98a}
+.btn:not(.btn--alt):hover,.tools #ask-open:hover{background:light-dark(#5f1420,#ecd09a);color:var(--go-ink)}
+.btn,.search button,.tools #ask-open{border-radius:99px}
+:root :is(h1,h2),h1,.sec>h2,.sec__in>h2,.results h2,.onward h2,.page h1,.page h2,.cols h2,.ticket__main h1{letter-spacing:0;line-height:1.1}
+.indep{background:#3a2430;color:#fff3ea}.logo b{color:var(--accent)}
+.cat h3{background:#3a2430}.cat{border-radius:14px}
+.slip b,.rnum,.steps .snum,.fact--cost dd{letter-spacing:0}
+.slip b{color:#7a1f2b;font-size:50px}
+/* the drawn market, in a rounded frame */
+.hero{position:relative;max-width:none;width:min(1332px,calc(100% - 32px));margin:14px auto 0;padding:clamp(64px,7vw,92px) clamp(20px,5vw,84px) 190px;border-radius:16px;background:#211824;color:#fff8f1}
+.hero>*:not(canvas){position:relative;z-index:1}.hero h1{font-size:clamp(36px,4.7vw,62px);letter-spacing:0;line-height:1.1;color:#fff8f1;text-shadow:0 2px 24px #170e18cc}
+.hero .lede,.hero label{text-shadow:0 1px 14px #170e18}
+.hero .search__row{background:#fffaf4;color:#35261f;border-color:#d9b877;border-radius:99px}.hero .search input::placeholder{color:#6b574a}.hero .search button{background:#7a1f2b;color:#fff;border-radius:99px}
+.hero .machine__body{border-color:#d9b877;background:#3a2430}.hero .screen{background:#170e18}
+.keys a{background:#f7f1ea;color:#35261f;box-shadow:0 4px 0 #a98a4b}.keys a:hover{background:#fff}.slip a{background:#fffaf4;color:#35261f}
+.hero>.ln-lantern{position:absolute;right:3.5%;bottom:-78px}
+.opt :checked+span{background:light-dark(#1f4a3a,#d9b877);color:light-dark(#fff,#2a1c10);border-color:light-dark(#1f4a3a,#d9b877)}
+.foot{border-top:0}
+.xm-snowbtn{width:46px;height:46px;border:1.5px solid var(--edge);border-radius:50%;background:none;color:var(--ink);font-size:19px;line-height:1;flex:none}
+.xm-snowbtn:hover{background:var(--ink);color:var(--bg)}.xm-snowbtn[aria-pressed=false]{opacity:.55;text-decoration:line-through}
+@media(max-width:860px){.hero{width:calc(100% - 20px);padding:64px 18px 170px}.hero>.ln-lantern{width:52px;bottom:-60px}}
