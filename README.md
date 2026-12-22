@@ -8,7 +8,11 @@ Site estático: HTML, CSS e JavaScript puros. Não há servidor, base de dados n
 
 | Ficheiro | Para que serve |
 |---|---|
-| `index.html` | A página, os estilos, o motor de pesquisa e o assistente |
+| `index.html` | A estrutura da página |
+| `css/base.css` | Estilos comuns: foco do teclado, menu, listas, assistente |
+| `css/design.css` | O design "A Senha": cores, tipos de letra, bilhetes e máquina de senhas |
+| `js/app.js` | Pesquisa, percurso, guias, listas de documentos e assistente |
+| `js/design.js` | A disposição da página inicial e dos guias |
 | `data/arrive.js` | Guias "Chegar a Portugal" |
 | `data/identity.js` | Guias "Identificação e documentos" |
 | `data/family.js` | Guias "Família" |
