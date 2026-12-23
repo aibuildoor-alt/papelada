@@ -193,10 +193,20 @@ function route(){
   CUR=null;
   if(id.startsWith('cat-')&&CATS.includes(id.slice(4))){catPage(id.slice(4));scrollTo(0,0);return}
   if(id=='words'){wordsPage();scrollTo(0,0);return}
-  if(id)q='';
+  if(id&&!switching)q='';
   home();const el=id&&document.getElementById(id);if(el)el.scrollIntoView();else scrollTo(0,0);
 }
-function setLang(l){L=l;store.set('papelada-lang',L);chrome();route()}
+// Changing language draws the page again: stay at the same place instead of jumping to the section in the address.
+let switching=false;
+function setLang(l){
+  if(l==L)return;
+  const parts=()=>[...app.querySelectorAll('h1,h2,h3,li,dt')],y=scrollY,list=parts();
+  const fixed=e=>{for(;e&&e!=app;e=e.parentElement)if(getComputedStyle(e).position=='sticky')return true;return false};
+  let at=-1,top=0;if(y>0)list.forEach((e,i)=>{const r=e.getBoundingClientRect();if(r.height&&r.top>=80&&r.top<innerHeight&&(at<0||r.top<top)&&!fixed(e)){at=i;top=r.top}});
+  L=l;store.set('papelada-lang',L);switching=true;chrome();route();switching=false;
+  scrollTo({top:y,behavior:'instant'});
+  const now=parts();if(at>=0&&now.length==list.length)scrollBy({top:now[at].getBoundingClientRect().top-top,behavior:'instant'});
+}
 document.getElementById('l-pt').addEventListener('click',()=>setLang('pt'));
 document.getElementById('l-en').addEventListener('click',()=>setLang('en'));
 addEventListener('hashchange',route);
